@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="DELETE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description/>
+        <elevated_privilege>false</elevated_privilege>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>wordlenow_user</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix/>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-10 14:56:51</sys_created_on>
+        <sys_id>291765d99317ea1032a7f40bdd03d612</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>wordlenow_user</sys_name>
+        <sys_package display_value="">5517e1d99317ea1032a7f40bdd03d60d</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="">5517e1d99317ea1032a7f40bdd03d60d</sys_scope>
+        <sys_update_name>sys_user_role_291765d99317ea1032a7f40bdd03d612</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-10 14:56:51</sys_updated_on>
+    </sys_user_role>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="WordleNow">5517e1d99317ea1032a7f40bdd03d60d</application>
+        <file_path/>
+        <instance_id>d7f7133f478feed021f3e676706d4378</instance_id>
+        <instance_name>dev353312</instance_name>
+        <name>sys_user_role_291765d99317ea1032a7f40bdd03d612</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role"><sys_user_role action="INSERT_OR_UPDATE"><assignable_by/><can_delegate>true</can_delegate><description/><elevated_privilege>false</elevated_privilege><grantable>true</grantable><includes_roles/><name>wordlenow_user</name><scoped_admin>false</scoped_admin><suffix/><sys_class_name>sys_user_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-08-10 14:56:51</sys_created_on><sys_id>291765d99317ea1032a7f40bdd03d612</sys_id><sys_mod_count>0</sys_mod_count><sys_name>wordlenow_user</sys_name><sys_package display_value="">5517e1d99317ea1032a7f40bdd03d60d</sys_package><sys_policy/><sys_scope display_value="">5517e1d99317ea1032a7f40bdd03d60d</sys_scope><sys_update_name>sys_user_role_291765d99317ea1032a7f40bdd03d612</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-08-10 14:56:51</sys_updated_on></sys_user_role></record_update>]]></payload>
+        <payload_hash>-670987473</payload_hash>
+        <record_name>wordlenow_user</record_name>
+        <reverted_from/>
+        <source>9e69c43be1f222108bb2327e625886a1</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-10 14:56:51</sys_created_on>
+        <sys_id>e91765d99317ea1032a7f40bdd03d63b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>198947c01790000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-10 14:56:51</sys_updated_on>
+        <type>Role</type>
+        <update_guid>2d1765d9d917ea10b507ae5082519d15</update_guid>
+        <update_guid_history>2d1765d9d917ea10b507ae5082519d15:-670987473</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="wordlenow_user">a957211d9317ea1032a7f40bdd03d66f</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-10 14:57:57</sys_created_on>
+        <sys_db_object display_value="" name="sys_user_role">sys_user_role</sys_db_object>
+        <sys_id>5a739f95f8ac45188d019c14e5663b89</sys_id>
+        <sys_metadata>291765d99317ea1032a7f40bdd03d612</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>wordlenow_user</sys_name>
+        <sys_package display_value="WordleNow" source="5517e1d99317ea1032a7f40bdd03d60d">5517e1d99317ea1032a7f40bdd03d60d</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="WordleNow">5517e1d99317ea1032a7f40bdd03d60d</sys_scope>
+        <sys_scope_delete display_value="">d24366036caf4ce094b9dd773d152400</sys_scope_delete>
+        <sys_update_name>sys_user_role_291765d99317ea1032a7f40bdd03d612</sys_update_name>
+        <sys_update_version display_value="sys_user_role_291765d99317ea1032a7f40bdd03d612">e91765d99317ea1032a7f40bdd03d63b</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-10 14:57:57</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function($timeout) {
+  /* widget controller */
+  var c = this;
+
+
+	c.showShareButton = false;
+	c.data.userAgent = navigator.userAgent;
+
+	let words = c.data.wordList;
+	let wordIndex = c.data.wordIndex;
+
+	const number_of_guesses = 6;
+
+	let results= {
+			rowResults: []
+		};
+
+    let guessesRemaining = number_of_guesses;
+    let currentGuess = [];
+    let nextLetter = 0;
+
+	let rightGuessString = c.data.wordOfDay;
+
+	c.copyResults = function () {
+	
+	const resultText = generateResultText();
+	const gameUrl = window.location.href; // Or hardcode a public link if needed
+	const shareText = resultText + "\n\nWordleNow " + c.data.date + ',' + c.data.results_guesses_tried + '/6' + "\n\nPlay here: " + gameUrl;
+
+	navigator.clipboard.writeText(shareText)
+		.then(() => {
+			console.log("Copied to clipboard successfully!");
+  })
+  .catch(err => {
+    console.error("Failed to copy text: ", err);
+    // Handle fallback if needed
+  });
+
+    toastrMessage("info", "Results copied to clipboard");
+};
+
+
+    $timeout(() => {
+		console.log('TIME OUT FUNCTION');
+        initBoard();
+
+        document.addEventListener("keyup", (e) => {
+            if (guessesRemaining === 0) return;
+            const key = String(e.key);
+            if (key === "Backspace") return deleteLetter();
+            if (key === "Enter") return checkGuess();
+            if (!key.match(/^[a-zA-Z]$/)) return;
+            insertLetter(key);
+        });
+
+        const keyboard = document.getElementById("keyboard-cont");
+        if (keyboard) {
+            keyboard.addEventListener("click", (e) => {
+                const target = e.target;
+                if (!target.classList.contains("keyboard-button")) return;
+                let key = target.textContent;
+                if (key === "Del") key = "Backspace";
+                document.dispatchEvent(new KeyboardEvent("keyup", { key }));
+            });        }
+    }, 0);
+
+generateResultText = function () {
+		console.log('Run generateResults');
+		const rows = results.rowResults;
+		let output = '';
+
+    for (let i = 0; i < rows.length; i += 5) {
+        // Group every 5 items as a single guess
+        output += rows.slice(i, i + 5).join('') + '\n';
+    }
+
+    return output.trim();
+};
+
+
+function initBoard() {
+		console.log('Init board function');
+        const board = document.getElementById("game-board");
+
+
+        if (!board){
+			console.log('game-board not found');
+			return;
+		}
+
+
+        for (let i = 0; i < number_of_guesses; i++) {
+            const row = document.createElement("div");
+            row.className = "letter-row";
+
+            for (let j = 0; j < 5; j++) {
+                const box = document.createElement("div");
+                box.className = "letter-box";
+				box.classList.add('animate');
+                row.appendChild(box);
+            }
+
+            board.appendChild(row);
+        }
+    }
+
+
+function insertLetter(pressedKey) {
+    if (nextLetter === 5) return;
+    pressedKey = pressedKey.toLowerCase();
+
+    const row = document.getElementsByClassName("letter-row")[6 - guessesRemaining];
+    const box = row.children[nextLetter];
+    animateCSS(box, "pulse");
+    box.textContent = pressedKey;
+    box.classList.add("filled-box");
+    currentGuess.push(pressedKey);
+    nextLetter += 1;
+    }
+
+function deleteLetter() {
+    if (nextLetter === 0) return;
+
+    const row = document.getElementsByClassName("letter-row")[6 - guessesRemaining];
+    const box = row.children[nextLetter - 1];
+    box.textContent = "";
+    box.classList.remove("filled-box");
+    currentGuess.pop();
+    nextLetter -= 1;
+    }
+
+
+function checkGuess() {
+        const row = document.getElementsByClassName("letter-row")[6 - guessesRemaining];
+        let guessString = currentGuess.join('');
+        let rightGuess = Array.from(rightGuessString);
+
+        if (guessString.length !== 5) {
+			toastrMessage('error','Not enough letters!');
+
+
+            return;
+        }
+
+        if (!words.includes(guessString)) {
+			toastrMessage('error','Word not in list');
+            return;
+        }
+
+        for (let i = 0; i < 5; i++) {
+			var rowGuess = [];
+            let letterColor = '';
+            const box = row.children[i];
+            const letter = currentGuess[i];
+
+            const letterPosition = rightGuess.indexOf(letter);
+            if (letterPosition === -1) {
+                letterColor = 'grey';
+				rowGuess.push("⬜");
+            } else if (letter === rightGuess[i]) {
+                letterColor = 'green';
+				rowGuess.push("]]>🟩<![CDATA[");
+            } else {
+                letterColor = 'yellow';
+				rowGuess.push("]]>🟨<![CDATA[");
+            }
+
+            rightGuess[letterPosition] = "#";
+
+			results.rowResults.push(rowGuess);
+
+
+            setTimeout(() => {
+                animateCSS(box, 'flipInX');
+                box.style.backgroundColor = letterColor;
+                shadeKeyboard(letter, letterColor);
+            }, 250 * i);
+        }
+
+        if (guessString === rightGuessString) {
+			toastrMessage('success',"You guessed right!");
+
+			var guesses_tried = 7 - guessesRemaining;
+
+
+			c.data.results_guesses_tried = guesses_tried;
+            guessesRemaining = 0;
+
+			c.showShareButton = true;
+
+
+
+			logResults();
+
+
+        } else {
+            guessesRemaining -= 1;
+            currentGuess = [];
+            nextLetter = 0;
+
+            if (guessesRemaining === 0) {
+
+				c.data.results_guesses_tried = 6;
+				toastrMessage('info','The correct word was: ' + rightGuessString);
+				c.showShareButton = true; // <-- show share button
+
+				logResults(); 
+
+            }
+        }
+    }
+
+
+function toastrMessage(msgType,msg){
+	const keyboard = document.getElementById("keyboard-cont");
+	let toastContainer = document.getElementById("toast-container");
+
+
+	if(!toastContainer){
+		console.log('toastContainer does not exist');
+	}
+
+	if (toastContainer) {
+		// If container exists, move it below keyboard
+		keyboard.insertAdjacentElement("afterend", toastContainer);
+	} else {
+		// If toast-container not created yet, let Toastr create it,
+		// then move it once the toast is triggered
+		setTimeout(() => {
+			const newContainer = document.getElementById("toast-container");
+			if (newContainer) {
+				keyboard.insertAdjacentElement("afterend", newContainer);
+			}
+  }, 100); // wait for toastr to inject it
+}
+
+
+toastr.options = {
+  positionClass: 'toast-custom-over-grid',
+  timeOut: 2000, // milliseconds before disappearing
+  extendedTimeOut: 500,
+  closeButton: false,
+  progressBar: false,
+  newestOnTop: true
+};
+
+toastr[msgType](msg);
+
+	}
+
+function shadeKeyboard(letter, color) {
+	const keys = document.getElementsByClassName("keyboard-button");
+	for (const elem of keys) {
+		if (elem.textContent === letter) {
+			const oldColor = elem.style.backgroundColor;
+			if (oldColor === 'green' || (oldColor === 'yellow' && color !== 'green')) return;
+				elem.style.backgroundColor = color;
+				break;
+            }
+		}
+	}
+
+
+function animateCSS(element, animation, prefix = 'animate__') {
+	return new Promise((resolve) => {
+		var animationName = prefix + animation;
+		element.style.setProperty('--animate-duration', '.3s');
+		element.classList.add('animate__animated', animationName);
+
+        function handleAnimationEnd(event) {
+			event.stopPropagation();
+			element.classList.remove('animate__animated', animationName);
+			resolve('Animation ended');
+            }
+			element.addEventListener('animationend', handleAnimationEnd, { once: true });
+		});
+
+    }
+
+function logResults(){
+
+		c.data.action = "logResults";
+		c.data.number_of_guesses = number_of_guesses;
+		c.data.rightGuess = rightGuessString;
+
+		c.server.update();
+		
+}
+
+	};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>h1 {&#13;
+ text-align: center;&#13;
+}&#13;
+&#13;
+#game-board {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  flex-direction: column;&#13;
+}&#13;
+#messages {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  flex-direction: column;&#13;
+}&#13;
+&#13;
+.letter-box {&#13;
+  border: 2px solid gray;&#13;
+  border-radius: 3px;&#13;
+  margin: 2px;&#13;
+  font-size: 2.5rem;&#13;
+  font-weight: 700;&#13;
+  height: 3rem;&#13;
+  width: 3rem;&#13;
+  display: flex;&#13;
+  justify-content: center;&#13;
+  align-items: center;&#13;
+  text-transform: uppercase;&#13;
+}&#13;
+&#13;
+.toast-custom-over-grid {&#13;
+  top: 150px !important; /* adjust to fit just above your grid */&#13;
+  right: 50% !important;&#13;
+  transform: translateX(50%) !important;&#13;
+  position: absolute !important;&#13;
+  z-index: 9999;&#13;
+}&#13;
+&#13;
+.toast {&#13;
+  background-color: #000 !important;&#13;
+  color: #fff !important;&#13;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);&#13;
+  border: none !important;&#13;
+}&#13;
+&#13;
+/* Optional: style the close button */&#13;
+.toast-close-button {&#13;
+  color: #fff !important;&#13;
+}&#13;
+&#13;
+&#13;
+.filled-box {&#13;
+  border: 2px solid black;&#13;
+}&#13;
+&#13;
+.letter-row {&#13;
+  display: flex;&#13;
+}&#13;
+&#13;
+#keyboard-cont {&#13;
+  margin: 1rem 0;&#13;
+  display: flex;&#13;
+  flex-direction: column;&#13;
+  align-items: center;&#13;
+}&#13;
+&#13;
+#keyboard-cont div {&#13;
+  display: flex;&#13;
+}&#13;
+&#13;
+.second-row {&#13;
+  margin: 0.5rem 0;&#13;
+}&#13;
+&#13;
+.keyboard-button {&#13;
+  font-size: 1rem;&#13;
+  font-weight: 700;&#13;
+  padding: 0.5rem;&#13;
+  margin: 0 2px;&#13;
+  cursor: pointer;&#13;
+  text-transform: uppercase;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id/>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>wordlenow</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  /* populate the 'data' object */
+  /* e.g., data.table = $sp.getValue('table'); */
+
+    if(input && input.action === 'logResults') {
+	
+    var sessionInfo = [];
+
+    var session = gs.getSession();
+
+	sessionInfo.push(new GlideDate);
+	sessionInfo.push(input.rightGuess);
+	sessionInfo.push(input.results_guesses_tried);
+	sessionInfo.push(session.getClientIP());
+    sessionInfo.push(input.userAgent);
+    sessionInfo.push(session.getTimeZoneName());
+    sessionInfo.push(session.getLanguage());
+    sessionInfo.push(session.getUserName());
+    
+
+    gs.info('WordleNow session info: ' + sessionInfo);
+
+    return; // ]]>🚨<![CDATA[ Important! Exit early to prevent running word generation
+  }
+  
+
+var wordBlob = new global.wordleList().wordsObj();
+
+var wordList = wordBlob.words;
+data.wordList = wordList;
+
+
+	var dateStr = new GlideDate().toString();
+	data.date = dateStr;
+
+    // Hash the date string into a number
+    let hash = 0;
+    for (let i = 0; i < dateStr.length(); i++) {
+        hash = (hash << 5) - hash + dateStr.charCodeAt(i);
+        hash |= 0; // Convert to 32bit integer
+    }
+
+    // Ensure the hash is positive
+    hash = Math.abs(hash);
+
+    // Pick a word using the hash
+    const index = hash % wordList.length;
+	data.wordIndex = index;
+	data.wordOfDay = wordList[index];
+
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-10 15:03:42</sys_created_on>
+        <sys_id>a1a76d1d9317ea1032a7f40bdd03d61b</sys_id>
+        <sys_mod_count>57</sys_mod_count>
+        <sys_name>wordlenow</sys_name>
+        <sys_package display_value="Global" source="global">global</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="WordleNow">5517e1d99317ea1032a7f40bdd03d60d</sys_scope>
+        <sys_update_name>sp_widget_a1a76d1d9317ea1032a7f40bdd03d61b</sys_update_name>
+        <sys_updated_by>felix.acosta-carranza@capgemini.com</sys_updated_by>
+        <sys_updated_on>2025-08-12 14:22:30</sys_updated_on>
+        <template><![CDATA[<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordle</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet"/> 
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"/>
+  
+</head>
+<body>
+  <h1><b> WordleNow </b></h1>
+  <h2>{{c.test}}</h2>
+
+    <div id="game-board">
+
+       </div>
+      
+
+    <div id="messages">
+      <button ng-if="c.showShareButton" ng-click="c.copyResults()" class="btn btn-primary animate__animated animate__fadeInUp">
+     	]]>📋<![CDATA[ Share My Results
+		</button> 
+ 
+      </div>
+       <div id="keyboard-cont">
+        <div class="first-row">
+            <button class="keyboard-button">q</button>
+            <button class="keyboard-button">w</button>
+            <button class="keyboard-button">e</button>
+            <button class="keyboard-button">r</button>
+            <button class="keyboard-button">t</button>
+            <button class="keyboard-button">y</button>
+            <button class="keyboard-button">u</button>
+            <button class="keyboard-button">i</button>
+            <button class="keyboard-button">o</button>
+            <button class="keyboard-button">p</button>
+        </div>
+        <div class="second-row">
+            <button class="keyboard-button">a</button>
+            <button class="keyboard-button">s</button>
+            <button class="keyboard-button">d</button>
+            <button class="keyboard-button">f</button>
+            <button class="keyboard-button">g</button>
+            <button class="keyboard-button">h</button>
+            <button class="keyboard-button">j</button>
+            <button class="keyboard-button">k</button>
+            <button class="keyboard-button">l</button>
+        </div>
+        <div class="third-row">
+            <button class="keyboard-button">Del</button>
+            <button class="keyboard-button">z</button>
+            <button class="keyboard-button">x</button>
+            <button class="keyboard-button">c</button>
+            <button class="keyboard-button">v</button>
+            <button class="keyboard-button">b</button>
+            <button class="keyboard-button">n</button>
+            <button class="keyboard-button">m</button>
+            <button class="keyboard-button">Enter</button>
+        </div>
+    </div>
+ 
+<script
+src="https://code.jquery.com/jquery-3.6.0.min.js"
+integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script src="script.js" type="module"></script>
+</body>
+</html>]]></template>
+    </sp_widget>
+    <sys_claim action="INSERT_OR_UPDATE">
+        <claim_owner_scope display_value="WordleNow">5517e1d99317ea1032a7f40bdd03d60d</claim_owner_scope>
+        <claim_timestamp>1989ea946280000001</claim_timestamp>
+        <metadata_update_name>sp_widget_a1a76d1d9317ea1032a7f40bdd03d61b</metadata_update_name>
+        <previous_claim_app_version>1.0.0</previous_claim_app_version>
+        <previous_claim_name>WordleNow</previous_claim_name>
+        <previous_claim_scope>5517e1d99317ea1032a7f40bdd03d60d</previous_claim_scope>
+        <sys_created_by>felix.acosta-carranza@capgemini.com</sys_created_by>
+        <sys_created_on>2025-08-12 14:22:30</sys_created_on>
+        <sys_id>0662737993df225032a7f40bdd03d64b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>felix.acosta-carranza@capgemini.com</sys_updated_by>
+        <sys_updated_on>2025-08-12 14:22:30</sys_updated_on>
+    </sys_claim>
+    <sys_es_latest_script action="INSERT_OR_UPDATE">
+        <id>a1a76d1d9317ea1032a7f40bdd03d61b</id>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-10 15:03:41</sys_created_on>
+        <sys_id>71a861599317ea1032a7f40bdd03d621</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-10 15:03:41</sys_updated_on>
+        <table>sp_widget</table>
+        <use_es_latest>true</use_es_latest>
+    </sys_es_latest_script>
+</record_update>

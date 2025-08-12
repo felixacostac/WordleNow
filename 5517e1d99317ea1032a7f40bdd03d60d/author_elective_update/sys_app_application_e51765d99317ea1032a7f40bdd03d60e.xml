@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_application">
+    <sys_app_application action="DELETE">
+        <active>true</active>
+        <category/>
+        <description/>
+        <device_type>browser</device_type>
+        <hint/>
+        <name>WordleNow</name>
+        <order/>
+        <roles>wordlenow_user</roles>
+        <sys_class_name>sys_app_application</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-10 14:56:51</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e51765d99317ea1032a7f40bdd03d60e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>WordleNow</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="WordleNow" source="5517e1d99317ea1032a7f40bdd03d60d">5517e1d99317ea1032a7f40bdd03d60d</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="WordleNow">5517e1d99317ea1032a7f40bdd03d60d</sys_scope>
+        <sys_update_name>sys_app_application_e51765d99317ea1032a7f40bdd03d60e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-10 14:56:51</sys_updated_on>
+        <title>WordleNow</title>
+        <view_name/>
+    </sys_app_application>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="WordleNow">5517e1d99317ea1032a7f40bdd03d60d</application>
+        <file_path/>
+        <instance_id>d7f7133f478feed021f3e676706d4378</instance_id>
+        <instance_name>dev353312</instance_name>
+        <name>sys_app_application_e51765d99317ea1032a7f40bdd03d60e</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_application"><sys_app_application action="INSERT_OR_UPDATE"><active>true</active><category/><description/><device_type>browser</device_type><hint/><name>WordleNow</name><order/><roles>wordlenow_user</roles><sys_class_name>sys_app_application</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2025-08-10 14:56:51</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>e51765d99317ea1032a7f40bdd03d60e</sys_id><sys_mod_count>1</sys_mod_count><sys_name>WordleNow</sys_name><sys_overrides/><sys_package display_value="WordleNow" source="5517e1d99317ea1032a7f40bdd03d60d">5517e1d99317ea1032a7f40bdd03d60d</sys_package><sys_policy/><sys_scope display_value="WordleNow">5517e1d99317ea1032a7f40bdd03d60d</sys_scope><sys_update_name>sys_app_application_e51765d99317ea1032a7f40bdd03d60e</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2025-08-10 14:56:51</sys_updated_on><title>WordleNow</title><view_name/></sys_app_application></record_update>]]></payload>
+        <payload_hash>-1984477200</payload_hash>
+        <record_name>WordleNow</record_name>
+        <reverted_from/>
+        <source>9e69c43be1f222108bb2327e625886a1</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-10 14:56:51</sys_created_on>
+        <sys_id>751765d99317ea1032a7f40bdd03d645</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>198947c031b0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-10 14:56:51</sys_updated_on>
+        <type>Application Menu</type>
+        <update_guid>f91765d98f17ea102b8bf1d50fe97d44</update_guid>
+        <update_guid_history>f91765d98f17ea102b8bf1d50fe97d44:-1984477200,6d1765d9c417ea10b2450128d4679a10:-1665121325</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="WordleNow">99d13f3993df225032a7f40bdd03d669</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-12 14:20:00</sys_created_on>
+        <sys_db_object display_value="" name="sys_app_application">sys_app_application</sys_db_object>
+        <sys_id>a0405e34ad694d1e90f4f60d92fbe119</sys_id>
+        <sys_metadata>e51765d99317ea1032a7f40bdd03d60e</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>WordleNow</sys_name>
+        <sys_package display_value="WordleNow" source="5517e1d99317ea1032a7f40bdd03d60d">5517e1d99317ea1032a7f40bdd03d60d</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="WordleNow">5517e1d99317ea1032a7f40bdd03d60d</sys_scope>
+        <sys_scope_delete display_value="">d24366036caf4ce094b9dd773d152400</sys_scope_delete>
+        <sys_update_name>sys_app_application_e51765d99317ea1032a7f40bdd03d60e</sys_update_name>
+        <sys_update_version display_value="sys_app_application_e51765d99317ea1032a7f40bdd03d60e">751765d99317ea1032a7f40bdd03d645</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-12 14:20:00</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
